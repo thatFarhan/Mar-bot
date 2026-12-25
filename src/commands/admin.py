@@ -6,6 +6,7 @@ from events.reminder import send_reminder
 from views.edit_schedule_view import EditScheduleView
 from views.botconfig_modal import BotConfigModal
 from builders.edit_schedule_builder import build_schedule
+from commands.edit_schedule import send_edit_schedule
 from repository.loader import jadwal
 from repository.export import export_to_excel, export_json
 from database.discord_server import ChannelTypeEnum, update_channel, get_channel, get_bot_config
@@ -31,11 +32,8 @@ async def testreminder(interaction: discord.Interaction, sholat: SholatEnum):
 @app_commands.default_permissions(administrator=True)
 @app_commands.checks.has_permissions(administrator=True)
 async def editschedule(interaction: discord.Interaction):
-    embeds=[]
-    for tempat in jadwal.jadwal_rawatib["Senin"]:
-        embeds.append(build_schedule(tempat, "Senin", "subuh", "msu"))
-
-    await interaction.response.send_message(content="# `📝 Edit jadwal hari Senin`", embeds=embeds, view=EditScheduleView(day_name="Senin", sholat_chosen="subuh", tempat_chosen="msu"))
+    await interaction.response.defer()
+    await send_edit_schedule(interaction)
 
 @bot.tree.command(name="export", description="[ADMIN] Mengekspor data presensi dari seminggu terakhir", guild=GUILD_ID)
 @app_commands.default_permissions(administrator=True)

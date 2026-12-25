@@ -5,7 +5,9 @@ from server_config import GUILD_ID
 from global_vars import global_vars
 from repository.loader import jadwal
 from views.day_selector import DaySelectorView
-from builders.show_schedule_builder import build_schedule
+from builders.edit_schedule_builder import build_schedule
+from database.masjid import get_enabled_masjids_from_server
+from database.jadwal_tetap import get_day_schedule_for_masjid
 
 @bot.tree.command(name="jadwalsholat", description="Menampilkan jadwal sholat untuk bulan ini pada tanggal tertentu", guild=GUILD_ID)
 async def jadwalsholat(interaction: discord.Interaction, tanggal: str):
@@ -58,8 +60,13 @@ async def hari_autocomplete(interaction: discord.Interaction, tanggal: str):
 @bot.tree.command(name="jadwalpetugas", description="Menampilkan jadwal petugas", guild=GUILD_ID)
 async def jadwalpetugass(interaction: discord.Interaction):
     embeds=[]
-    for tempat in jadwal.jadwal_rawatib[global_vars.system_day_name]:
-        schedule=build_schedule(tempat, global_vars.system_day_name)
+    masjids = await get_enabled_masjids_from_server(interaction.guild_id)
+    for masjid in masjids:
+        jadwal_harian = await get_day_schedule_for_masjid(global_vars.system_date.weekday(), int(masjid["id_masjid"]))
+        schedule = build_schedule(jadwal_harian)
+    
+        if not schedule: continue
+    
         embeds.append(schedule)
 
     await interaction.response.send_message(content=f"## 💫 Jadwal hari {global_vars.system_day_name}", embeds=embeds, view=DaySelectorView())
