@@ -8,7 +8,7 @@ from global_vars import global_vars
 from database.presensi import get_all_my_unsold_schedule_today, get_all_my_unsold_schedule_thisweek, update_to_request_sub_by_ids, get_schedule_by_id
 from database.discord_server import get_bot_config
 
-@bot.tree.command(name="ganti", description="Meminta pengganti untuk jadwal yang Anda pilih di pekan ini", guild=GUILD_ID)
+@bot.tree.command(name="ganti", description="Meminta pengganti untuk jadwal yang Anda pilih di pekan ini")
 async def sellweek(interaction: discord.Interaction):
     await sellweekmodal(interaction)
 

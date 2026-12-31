@@ -36,6 +36,8 @@ async def send_daily_schedule(id_server: int, schedule_channel: int):
         for id_presensi in schedule_and_tags["swap_requesteds"]:
             await resend_request_noti(id_presensi, id_server, is_sub=False)
 
+    if not embeds: return
+
     daily_schedule_channel=bot.get_channel(schedule_channel)
     message = await daily_schedule_channel.send(
         content=f"📜 Anda ada jadwal esok hari!\n\n{' '.join(tags)}\n# 📌 {global_vars.system_day_name} ({to_indo_date_format(global_vars.system_date)})",

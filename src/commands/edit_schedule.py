@@ -8,6 +8,11 @@ from builders.edit_schedule_builder import build_schedule
 async def send_edit_schedule(interaction: discord.Interaction):
     embeds=[]
     masjids = await get_enabled_masjids_from_server(interaction.guild_id)
+
+    if len(masjids) == 0: 
+        await interaction.followup.send(content="Jadwal belum ada")
+        return
+    
     first_masjid = masjids[0]["id_masjid"]
     for masjid in masjids:
         jadwal_harian = await get_day_schedule_for_masjid(0, int(masjid["id_masjid"]))

@@ -6,8 +6,16 @@ async def insert_jadwal_tetap(id_masjid: int, hari: int, sholat: str, tugas: str
     async with bot.db.acquire() as conn:
         async with conn.cursor() as cur:
             await cur.execute(
-                "INSERT INTO jadwal_tetap (id_masjid, hari, sholat, tugas, tugas_order, id_anggota) VALUES (%s, %s, %s, %s, %s, %s)",
+                "INSERT IGNORE INTO jadwal_tetap (id_masjid, hari, sholat, tugas, tugas_order, id_anggota) VALUES (%s, %s, %s, %s, %s, %s)",
                 (id_masjid, hari, sholat, tugas, tugas_order, id_anggota)
+            )
+
+async def insert_many_jadwal_tetap(rows: list):
+    async with bot.db.acquire() as conn:
+        async with conn.cursor() as cur:
+            await cur.executemany(
+                "INSERT IGNORE INTO jadwal_tetap (id_masjid, hari, sholat, tugas, tugas_order, id_anggota) VALUES (%s, %s, %s, %s, %s, %s)",
+                rows,
             )
 
 # GET

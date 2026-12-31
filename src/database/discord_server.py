@@ -13,7 +13,7 @@ class ChannelTypeEnum(str, Enum):
 async def insert_guild(guild_id: int):
     async with bot.db.acquire() as conn:
         async with conn.cursor() as cur:
-            await cur.execute("INSERT IGNORE INTO discord_server (id_server) VALUES (%s)", (guild_id))
+            await cur.execute("INSERT IGNORE INTO discord_server (id_server, region) VALUES (%s, 'Jawa Barat_Kota Bandung')", (guild_id))
 
 # UPDATE
 

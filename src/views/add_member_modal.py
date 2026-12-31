@@ -42,7 +42,7 @@ class AddMemberModal(discord.ui.Modal):
         
         if discord_uid is not None:
             role = []
-            role.append(discord.utils.get(interaction.guild.roles, name="Registered"))
+            role.append(discord.utils.get(interaction.guild.roles, name="Terdaftar"))
             try:
                 await self.find_item(2).component.values[0].edit(nick=nama_panggilan, roles=role)
             except Exception:

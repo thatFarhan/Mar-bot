@@ -14,7 +14,9 @@ from events.daily_tasks import new_system_day
 from events.daily_schedule import write_pics_weekahead
 from events.reminder import set_reminders, scheduler
 from views.confirmation_buttons import ConfirmationButtons
+from views.configure_channels_view import ConfigureChannelsButton
 from events.new_prayer_schedule import get_new_schedule
+from database.discord_server import insert_guild
 
 from commands import admin, confirm, extras, sell, claim, member, jumat_schedule, swap
 from database.discord_server import get_all_servers
@@ -27,6 +29,8 @@ logging.basicConfig(
 @bot.event
 async def on_ready():
     print("Mar-bot siap bertugas pada", datetime.now(ACTUAL_TIMEZONE))
+    for guild in bot.guilds:
+        await insert_guild(guild.id)
 
     activity = discord.Game(name="InsyaAllah Hadir")
     await bot.change_presence(
@@ -35,11 +39,11 @@ async def on_ready():
     )
 
     bot.add_view(ConfirmationButtons())
+    bot.add_view(ConfigureChannelsButton())
 
     try:
-        guild=GUILD_ID
-        synced=await bot.tree.sync(guild=guild)
-        print(f"Synced {len(synced)} commands to guild {guild.id}")
+        synced=await bot.tree.sync()
+        print(f"Synced {len(synced)} commands")
     except Exception as e:
         print(f"Error syncing commands: {e}")
 

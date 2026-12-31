@@ -6,13 +6,13 @@ from server_config import GUILD_ID
 from repository.loader import jadwal, save_json
 from views.jumat_schedule_modal import JumatScheduleModal
 
-@bot.tree.command(name="editjadwaljumat", description="[ADMIN] Menambah atau mengubah jadwal Muadzin Jum'at", guild=GUILD_ID)
+@bot.tree.command(name="editjadwaljumat", description="[ADMIN] Menambah atau mengubah jadwal Muadzin Jum'at")
 @app_commands.default_permissions(administrator=True)
 @app_commands.checks.has_permissions(administrator=True)
 async def editjadwaljumat(interaction: discord.Interaction):
     await interaction.response.send_modal(JumatScheduleModal())
 
-@bot.tree.command(name="hapusjadwaljumat", description="[ADMIN] Menghapus suatu jadwal Muadzin Jum'at", guild=GUILD_ID)
+@bot.tree.command(name="hapusjadwaljumat", description="[ADMIN] Menghapus suatu jadwal Muadzin Jum'at")
 @app_commands.default_permissions(administrator=True)
 @app_commands.checks.has_permissions(administrator=True)
 async def hapusjadwaljumat(interaction: discord.Interaction, tanggal: str):
@@ -32,7 +32,7 @@ async def tanggal_autocomplete(interaction: discord.Interaction, tanggal: str):
 
     return choices
 
-@bot.tree.command(name="jadwaljumat", description="Menampilkan jadwal Muadzin Jum'at", guild=GUILD_ID)
+@bot.tree.command(name="jadwaljumat", description="Menampilkan jadwal Muadzin Jum'at")
 async def jadwaljumat(interaction: discord.Interaction):
     embed_desc = []
     for tanggal in jadwal.jadwal_jumat:
@@ -46,7 +46,7 @@ async def jadwaljumat(interaction: discord.Interaction):
     )
     await interaction.response.send_message(content=content, embed=embed)
 
-@bot.tree.command(name="clearjadwaljumat", description="[ADMIN] Menghapus seluruh jadwal Muadzin Jum'at", guild=GUILD_ID)
+@bot.tree.command(name="clearjadwaljumat", description="[ADMIN] Menghapus seluruh jadwal Muadzin Jum'at")
 
 @app_commands.default_permissions(administrator=True)
 @app_commands.checks.has_permissions(administrator=True)

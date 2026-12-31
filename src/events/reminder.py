@@ -49,6 +49,7 @@ async def send_reminder(sholat: str, id_server: int, reminder_send_time: int = "
     reminder_sholat = await get_reminder(global_vars.system_date, sholat.capitalize(), id_server)
 
     masjids = await get_enabled_masjids_from_server(id_server)
+    if not masjids: return
     for masjid in masjids:
         field_values[masjid["nama_masjid"]] = []
 
@@ -84,7 +85,7 @@ async def send_reminder(sholat: str, id_server: int, reminder_send_time: int = "
         if display_uid is not None and not need_sub and not swap_requested: 
             tags.add(f"<@{display_uid}>")
 
-        if not confirmed and not need_sub and not swap_requested:
+        if display_uid is not None and not confirmed and not need_sub and not swap_requested:
             tags_need_confirmation.add(f"<@{display_uid}>")
 
             if auto_sell_time > 0:

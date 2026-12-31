@@ -10,6 +10,14 @@ async def insert_anggota(guild_id: int, nama_panggilan: str, nama_lengkap: str, 
                 (guild_id, discord_uid, nama_panggilan, nama_lengkap)
             )
 
+async def insert_many_anggota(rows: list):
+    async with bot.db.acquire() as conn:
+        async with conn.cursor() as cur:
+            await cur.executemany(
+                "INSERT INTO anggota (id_server, nama_panggilan, nama_lengkap) VALUES (%s, %s, %s)",
+                rows,
+            )
+
 # UPDATE
 
 async def update_discord_uid(id_anggota: int, discord_uid: int):

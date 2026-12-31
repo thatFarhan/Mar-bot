@@ -97,7 +97,7 @@ class ConfirmRegisterView(discord.ui.View):
         if ok:
             await interaction.response.edit_message(content=f"Berhasil registrasi atas nama **{self.nama_lengkap}**. Terima kasih 🙏", view=None)
             role = []
-            role.append(discord.utils.get(interaction.guild.roles, name="Registered"))
+            role.append(discord.utils.get(interaction.guild.roles, name="Terdaftar"))
             try:
                 await interaction.user.edit(nick=self.nama_panggilan, roles=role)
             except Exception:
@@ -126,7 +126,7 @@ class ForceRegisterUserSelect(discord.ui.UserSelect):
         if ok:
             await interaction.response.edit_message(content=f"Berhasil registrasi atas nama **{self.nama_lengkap}**. Terima kasih 🙏", view=None)
             role = []
-            role.append(discord.utils.get(interaction.guild.roles, name="Registered"))
+            role.append(discord.utils.get(interaction.guild.roles, name="Terdaftar"))
             try:
                 await self.values[0].edit(nick=self.nama_panggilan, roles=role)
             except Exception:

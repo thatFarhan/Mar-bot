@@ -16,7 +16,7 @@ class RegisterButton(discord.ui.View):
         await register(interaction)
 @bot.event
 async def on_member_join(member: discord.Member):
-    role = discord.utils.get(member.guild.roles, name="Unregistered")
+    role = discord.utils.get(member.guild.roles, name="Belum Daftar")
     await member.add_roles(role)
 
     channel = bot.get_channel(WELCOME_CHANNEL)
@@ -30,7 +30,7 @@ async def on_member_join(member: discord.Member):
 async def on_member_remove(member: discord.Member):
     await update_to_remove_uid_using_details(member.id, member.guild.id)
 
-@bot.tree.command(name="daftar", description="Memasukkan UID Discord Anda ke dalam sistem", guild=GUILD_ID)
+@bot.tree.command(name="daftar", description="Memasukkan UID Discord Anda ke dalam sistem")
 async def daftar(interaction: discord.Interaction):
     await register(interaction)
 
@@ -46,7 +46,7 @@ async def register(interaction: discord.Interaction):
         return
     await interaction.response.send_message("## 📝 Pendaftaran Anggota", view=NamePicker(rows, ConfirmRegisterView), ephemeral=True)
 
-@bot.tree.command(name="forcedaftar", description="[ADMIN] Memasukkan UID Discord seorang member ke dalam sistem", guild=GUILD_ID)
+@bot.tree.command(name="forcedaftar", description="[ADMIN] Memasukkan UID Discord seorang member ke dalam sistem")
 @app_commands.default_permissions(administrator=True)
 @app_commands.checks.has_permissions(administrator=True)
 async def forcedaftar(interaction: discord.Interaction):
@@ -56,7 +56,7 @@ async def forcedaftar(interaction: discord.Interaction):
         return
     await interaction.response.send_message("## 📝 Force Pendaftaran Anggota", view=NamePicker(rows, ForceRegisterView), ephemeral=True)
 
-@bot.tree.command(name="undaftar", description="[ADMIN] Membatalkan pendaftaran seorang member", guild=GUILD_ID)
+@bot.tree.command(name="undaftar", description="[ADMIN] Membatalkan pendaftaran seorang member")
 @app_commands.default_permissions(administrator=True)
 @app_commands.checks.has_permissions(administrator=True)
 async def unregister(interaction: discord.Interaction, member: discord.Member):
@@ -67,13 +67,13 @@ async def unregister(interaction: discord.Interaction, member: discord.Member):
         await interaction.response.send_message("Akun tersebut belum teregistrasi sebagai akun anggota", ephemeral=True)
 
     role = []
-    role.append(discord.utils.get(interaction.guild.roles, name="Unregistered"))
+    role.append(discord.utils.get(interaction.guild.roles, name="Belum Daftar"))
     try:
         await member.edit(roles=role, nick=member.global_name)
     except Exception:
         return
 
-@bot.tree.command(name="hapusuid", description="[ADMIN] Hapus UID dari anggota.", guild=GUILD_ID)
+@bot.tree.command(name="hapusuid", description="[ADMIN] Hapus UID dari anggota.")
 @app_commands.default_permissions(administrator=True)
 @app_commands.checks.has_permissions(administrator=True)
 async def hapusuid(interaction: discord.Interaction):
@@ -83,13 +83,13 @@ async def hapusuid(interaction: discord.Interaction):
         return
     await interaction.response.send_message("## 📝 Batalkan Pendaftaran Anggota", view=NamePicker(rows, ConfirmUnregisterView), ephemeral=True)
 
-@bot.tree.command(name="tambahanggota", description="[ADMIN] Menambah anggota baru.", guild=GUILD_ID)
+@bot.tree.command(name="tambahanggota", description="[ADMIN] Menambah anggota baru.")
 @app_commands.default_permissions(administrator=True)
 @app_commands.checks.has_permissions(administrator=True)
 async def tambahanggota(interaction: discord.Interaction):
     await interaction.response.send_modal(AddMemberModal())
 
-@bot.tree.command(name="editanggota", description="[ADMIN] Mengubah nama anggota.", guild=GUILD_ID)
+@bot.tree.command(name="editanggota", description="[ADMIN] Mengubah nama anggota.")
 @app_commands.default_permissions(administrator=True)
 @app_commands.checks.has_permissions(administrator=True)
 async def editanggota(interaction: discord.Interaction):
@@ -99,7 +99,7 @@ async def editanggota(interaction: discord.Interaction):
         return
     await interaction.response.send_message("## 📝 Edit Nama Anggota", view=NamePicker(rows), ephemeral=True)
 
-@bot.tree.command(name="hapusanggota", description="[ADMIN] Menghapus anggota.", guild=GUILD_ID)
+@bot.tree.command(name="hapusanggota", description="[ADMIN] Menghapus anggota.")
 @app_commands.default_permissions(administrator=True)
 @app_commands.checks.has_permissions(administrator=True)
 async def hapusanggota(interaction: discord.Interaction):

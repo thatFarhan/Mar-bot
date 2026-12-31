@@ -9,7 +9,7 @@ from builders.edit_schedule_builder import build_schedule
 from database.masjid import get_enabled_masjids_from_server
 from database.jadwal_tetap import get_day_schedule_for_masjid
 
-@bot.tree.command(name="jadwalsholat", description="Menampilkan jadwal sholat untuk bulan ini pada tanggal tertentu", guild=GUILD_ID)
+@bot.tree.command(name="jadwalsholat", description="Menampilkan jadwal sholat untuk bulan ini pada tanggal tertentu")
 async def jadwalsholat(interaction: discord.Interaction, tanggal: str):
     if tanggal == "today":
         target_date=global_vars.system_day
@@ -57,7 +57,7 @@ async def hari_autocomplete(interaction: discord.Interaction, tanggal: str):
 
     return choices
 
-@bot.tree.command(name="jadwalpetugas", description="Menampilkan jadwal petugas", guild=GUILD_ID)
+@bot.tree.command(name="jadwalpetugas", description="Menampilkan jadwal petugas")
 async def jadwalpetugass(interaction: discord.Interaction):
     embeds=[]
     masjids = await get_enabled_masjids_from_server(interaction.guild_id)

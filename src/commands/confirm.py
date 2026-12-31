@@ -9,7 +9,7 @@ from global_vars import global_vars
 
 from database.presensi import update_to_confirm_all, get_all_my_unconfirmed_schedule_today, update_to_confirm_from_reminder, get_all_unconfirmed_schedule_today
 
-@bot.tree.command(name="konfirmasi", description="Mengonfirmasi presensi untuk jadwal yang Anda pilih di hari ini", guild=GUILD_ID)
+@bot.tree.command(name="konfirmasi", description="Mengonfirmasi presensi untuk jadwal yang Anda pilih di hari ini")
 async def konfirmasi(interaction: discord.Interaction):
     await confirm(interaction)
 
@@ -41,7 +41,7 @@ async def quick_confirm(interaction: discord.Interaction, sholat: str):
     else:
         await interaction.followup.send(f"Anda tidak memiliki jadwal untuk Sholat {sholat.capitalize()} hari ini", ephemeral=True)
 
-@bot.tree.command(name="forcekonfirmasi", description="[ADMIN] Mengonfirmasi presensi untuk jadwal yang dipilih di hari ini", guild=GUILD_ID)
+@bot.tree.command(name="forcekonfirmasi", description="[ADMIN] Mengonfirmasi presensi untuk jadwal yang dipilih di hari ini")
 @app_commands.default_permissions(administrator=True)
 @app_commands.checks.has_permissions(administrator=True)
 async def forcekonfirmasi(interaction: discord.Interaction):

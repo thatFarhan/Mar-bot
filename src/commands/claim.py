@@ -32,7 +32,7 @@ async def claim(interaction: discord.Interaction, id_presensi: int):
     await update_daily_schedule(interaction.guild_id)
 
 
-@bot.tree.command(name="forceklaim", description="[ADMIN] Mengklaim jadwal hari ini untuk seorang anggota.", guild=GUILD_ID)
+@bot.tree.command(name="forceklaim", description="[ADMIN] Mengklaim jadwal hari ini untuk seorang anggota.")
 @app_commands.default_permissions(administrator=True)
 @app_commands.checks.has_permissions(administrator=True)
 async def forceklaim(interaction: discord.Interaction):
